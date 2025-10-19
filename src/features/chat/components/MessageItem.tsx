@@ -6,7 +6,19 @@ import { useToggleMessageLike } from '@/features/chat/hooks/use-toggle-message-l
 import type { TMessageWithUser } from '@/features/chat/lib/dto';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
-import { CornerUpLeft, Heart } from 'lucide-react';
+import { CornerUpLeft, Heart, Trash2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { useDeleteMessage } from '@/features/chat/hooks/useDeleteMessage';
 
 type MessageItemProps = {
   message: TMessageWithUser;
@@ -17,6 +29,7 @@ export const MessageItem = ({ message, roomId }: MessageItemProps) => {
   const { user: currentUser } = useCurrentUser();
   const { setReplyingTo } = useReply();
   const { mutate: toggleLike, isPending: isLikePending } = useToggleMessageLike(roomId);
+  const { mutate: deleteMessage, isPending: isDeletePending } = useDeleteMessage(roomId);
   const isCurrentUserMessage = message.user_id === currentUser?.id;
 
   const getInitials = (name: string) => {
@@ -31,6 +44,12 @@ export const MessageItem = ({ message, roomId }: MessageItemProps) => {
 
   const handleReplyClick = () => {
     setReplyingTo(message);
+  };
+
+  const handleDelete = () => {
+    if (!isDeletePending) {
+      deleteMessage(message.id);
+    }
   };
 
   return (
@@ -84,6 +103,33 @@ export const MessageItem = ({ message, roomId }: MessageItemProps) => {
             )}>
               {message.like_count}
             </span>
+          )}
+          {isCurrentUserMessage && (
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="h-6 w-6 shrink-0"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>메시지를 삭제할까요?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    이 동작은 되돌릴 수 없습니다. 메시지는 영구적으로 삭제됩니다.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>취소</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleDelete}>
+                    삭제
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           )}
         </div>
       </div>

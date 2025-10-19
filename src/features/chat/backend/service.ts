@@ -137,3 +137,50 @@ export async function createMessage(
 
   return data;
 }
+
+/**
+ * Delete a message if the current user is the author.
+ * @param c - Hono context
+ * @param messageId - Message ID to delete
+ * @param userId - Current user ID
+ */
+export async function deleteMessage(c: AppContext, messageId: string, userId: string) {
+  const supabase = c.get('supabase');
+
+  // Verify the message exists and fetch its owner
+  const { data: message, error: selectError } = await supabase
+    .from('messages')
+    .select('user_id')
+    .eq('id', messageId)
+    .single();
+
+  if (selectError) {
+    c.get('logger').error('Failed to fetch message for deletion', selectError);
+    if ((selectError as any).code === 'PGRST116') {
+      // No rows found
+      throw new HTTPException(404, { message: 'Message not found' });
+    }
+    throw new HTTPException(500, { message: 'Internal server error' });
+  }
+
+  if (!message) {
+    throw new HTTPException(404, { message: 'Message not found' });
+  }
+
+  // Authorization: only the author can delete
+  if (message.user_id !== userId) {
+    throw new HTTPException(403, { message: 'Forbidden' });
+  }
+
+  const { error: deleteError } = await supabase
+    .from('messages')
+    .delete()
+    .eq('id', messageId);
+
+  if (deleteError) {
+    c.get('logger').error('Failed to delete message', deleteError);
+    throw new HTTPException(500, { message: 'Internal server error' });
+  }
+
+  return { success: true };
+}

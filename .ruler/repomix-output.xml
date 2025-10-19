@@ -1,0 +1,1184 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+AGENTS.md
+coding/functional.md
+coding/typescript.md
+directory-structure.md
+layers/backend.md
+layers/features.md
+layers/presentation.md
+layers/shared.md
+libraries.md
+libs/shadcn-ui.md
+libs/supabase.md
+policies/error-handling.md
+policies/state-management.md
+ruler.toml
+rules.md
+sub-agents.md
+supabase.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="AGENTS.md">
+# Senior Developer Guidelines
+
+이 프로젝트는 **Layered Architecture** 기반입니다.
+각 상세 문서는 아래 네비게이션을 통해 접근할 수 있습니다.
+
+---
+
+## 📚 문서 네비게이션
+
+### 🏗️ 아키텍처 레이어
+
+- [Backend Layer](./layers/backend.md) - Hono, Middleware, Supabase
+- [Feature Layer](./layers/features.md) - 도메인별 기능 구현
+- [Presentation Layer](./layers/presentation.md) - App Router, Pages
+- [Shared Layer](./layers/shared.md) - 공통 유틸, UI 컴포넌트
+
+### 🔗 정책 (Policies)
+
+- [Error Handling](./policies/error-handling.md) - 에러 처리 정책
+- [State Management](./policies/state-management.md) - 상태 관리 전략
+
+### 💡 코딩 원칙
+
+- [TypeScript](./coding/typescript.md) - 타입 안전성, 네이밍
+- [Functional](./coding/functional.md) - 불변성, 순수 함수
+
+### 🗂️ 핵심 가이드라인
+
+- [필수 규칙](./rules.md) - 반드시 지켜야 할 핵심 규칙
+- [핵심 라이브러리](./libraries.md) - 프로젝트에서 사용하는 라이브러리 목록
+- [디렉토리 구조](./directory-structure.md) - 폴더 구조 가이드
+- [서브 에이전트](./sub-agents.md) - 자동화 에이전트 명세
+
+### 📚 라이브러리별 상세
+
+- [Supabase](./libs/supabase.md) - Migration, 클라이언트 사용법
+- [Shadcn-ui](./libs/shadcn-ui.md) - UI 컴포넌트 설치
+</file>
+
+<file path="coding/functional.md">
+# Functional Programming Principles
+
+## 목적
+불변성, 순수 함수, 컴포지션 기반 코드 작성
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ 불변성 유지 (원본 데이터 수정 금지)
+- ✅ 순수 함수 작성 (부수 효과 최소화)
+- ✅ Early Return 패턴 사용
+- ✅ 명시적 변수명 (주석 대신)
+
+---
+
+## 불변성
+
+### ❌ 나쁜 예
+```typescript
+function addItem(items: Item[], newItem: Item) {
+  items.push(newItem)  // 원본 변경
+  return items
+}
+```
+
+### ✅ 좋은 예
+```typescript
+function addItem(items: Item[], newItem: Item) {
+  return [...items, newItem]  // 새 배열 반환
+}
+```
+
+---
+
+## 순수 함수
+
+### 규칙
+- 동일한 입력 → 동일한 출력
+- 부수 효과 없음 (외부 상태 변경 금지)
+- API 호출, 로그 등은 별도 레이어에서 처리
+
+### ✅ 순수 함수
+```typescript
+function calculateTotal(items: Item[]): number {
+  return items.reduce((sum, item) => sum + item.price, 0)
+}
+```
+
+---
+
+## Early Return
+
+### ❌ 중첩된 조건문
+```typescript
+function getUser(id: string) {
+  if (id) {
+    const user = findUser(id)
+    if (user) {
+      return user
+    }
+  }
+  return null
+}
+```
+
+### ✅ Early Return
+```typescript
+function getUser(id: string) {
+  if (!id) return null
+
+  const user = findUser(id)
+  if (!user) return null
+
+  return user
+}
+```
+
+---
+
+## 함수형 메서드
+
+### Map, Filter, Reduce 선호
+```typescript
+// ✅ 선언적
+const activeUsers = users
+  .filter(user => user.isActive)
+  .map(user => user.name)
+
+// ❌ 명령적
+const activeUsers = []
+for (const user of users) {
+  if (user.isActive) {
+    activeUsers.push(user.name)
+  }
+}
+```
+
+---
+
+## 컴포지션
+
+### 작은 함수 조합
+```typescript
+const isActive = (user: User) => user.isActive
+const getName = (user: User) => user.name
+
+const getActiveUserNames = (users: User[]) =>
+  users.filter(isActive).map(getName)
+```
+
+---
+
+## 참조
+
+- [TypeScript](./typescript.md) - 타입 안전성
+- [Features](../layers/features.md) - 순수 함수 활용
+</file>
+
+<file path="coding/typescript.md">
+# TypeScript Coding Standards
+
+## 목적
+타입 안전성 및 코드 품질 유지
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ `any` 타입 사용 금지 (불가피한 경우 `unknown` 사용)
+- ✅ 명시적 타입 선언 (함수 반환 타입 포함)
+- ✅ Interface보다 Type 선호
+- ✅ Zod 스키마로 런타임 검증
+
+---
+
+## 네이밍 규칙
+
+### 변수/함수
+- camelCase: `userName`, `fetchUserData`
+
+### 타입/인터페이스
+- PascalCase: `UserProfile`, `ApiResponse`
+
+### 상수
+- UPPER_SNAKE_CASE: `MAX_RETRY_COUNT`
+
+### 파일
+- kebab-case: `user-profile.tsx`, `api-client.ts`
+
+---
+
+## 타입 선언
+
+### 명시적 반환 타입
+```typescript
+function getUser(id: string): Promise<User> {
+  // ...
+}
+```
+
+### Type vs Interface
+```typescript
+// ✅ Type 선호
+type User = {
+  id: string
+  name: string
+}
+
+// ❌ Interface는 확장 필요 시에만
+interface ExtendableUser extends BaseUser {
+  role: string
+}
+```
+
+---
+
+## Zod 스키마 활용
+
+```typescript
+import { z } from 'zod'
+
+export const UserSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email(),
+})
+
+export type User = z.infer<typeof UserSchema>
+```
+
+---
+
+## 유틸리티 타입
+
+- `Partial<T>`: 모든 속성 optional
+- `Pick<T, K>`: 특정 속성만 선택
+- `Omit<T, K>`: 특정 속성 제외
+- `Record<K, T>`: 키-값 쌍
+
+---
+
+## 참조
+
+- [Features](../layers/features.md) - schema.ts 작성법
+- [Functional](./functional.md) - 순수 함수 작성
+</file>
+
+<file path="directory-structure.md">
+## 📂 디렉토리 구조
+
+```text
+src/
+├── app/                   # Next.js App Router
+├── features/[feature]/    # 기능별 폴더
+│   ├── components/        # UI 컴포넌트
+│   ├── hooks/             # React Query 훅
+│   ├── backend/           # Hono 라우터, 서비스, 스키마
+│   └── lib/               # DTO 재노출
+├── backend/               # Hono 앱, 미들웨어, 설정
+├── lib/                   # 유틸리티
+├── components/ui/         # Shadcn-ui 컴포넌트
+├── hooks/                 # 공통 훅
+└── constants/             # 공통 상수
+```
+</file>
+
+<file path="layers/backend.md">
+# Backend Layer
+
+## 목적
+Hono + Next.js 기반 백엔드 아키텍처 정의
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ `src/app/api/[[...hono]]/route.ts`로 Hono 위임
+- ✅ `runtime = 'nodejs'` 사용 (Supabase service-role 키)
+- ✅ Middleware 순서: `errorBoundary` → `withAppContext` → `withSupabase`
+- ✅ `c.env` 직접 수정 금지, 반드시 `c.get()` 사용
+- ✅ **Hono 라우터 경로는 `/api` 접두사를 반드시 포함** (예: `/api/auth/signup`, `/api/example/:id`)
+  - ❌ 나쁜 예: `app.post('/auth/signup')` → 요청 `/api/auth/signup`과 매칭 안 됨
+  - ✅ 좋은 예: `app.post('/api/auth/signup')` → 요청 `/api/auth/signup`과 정확히 매칭
+
+---
+
+## 아키텍처 흐름
+
+```
+Next.js Route Handler
+    ↓
+Hono App (createHonoApp)
+    ↓
+Middleware Pipeline:
+  1. errorBoundary
+  2. withAppContext (Config, Logger 주입)
+  3. withSupabase (Supabase 클라이언트 주입)
+    ↓
+Feature Routes
+```
+
+---
+
+## 디렉토리 구조
+
+```
+src/backend/
+├── hono/
+│   ├── app.ts           # createHonoApp
+│   └── context.ts       # AppEnv 타입
+├── middleware/
+│   ├── error.ts
+│   ├── context.ts
+│   └── supabase.ts
+├── http/
+│   └── response.ts      # success, failure 헬퍼
+├── supabase/
+│   └── client.ts
+└── config/
+    └── index.ts         # 환경 변수 (Zod)
+```
+
+---
+
+## Context 키
+
+```typescript
+c.get('supabase')  // Supabase 서버 클라이언트
+c.get('logger')    // 콘솔 로거
+c.get('config')    // 환경 변수
+```
+
+---
+
+## Hono 라우터 경로 설정 가이드
+
+### 문제 상황
+
+Next.js의 `src/app/api/[[...hono]]/route.ts`는 `/api/*` 경로를 모두 Hono에 위임합니다.
+Hono 라우터에서 경로를 정의할 때, 요청 경로와 정확히 일치해야 합니다.
+
+### 올바른 방식
+
+```typescript
+// ✅ 올바른 방식
+app.post('/api/auth/signup', async (c) => {
+  // 요청: POST /api/auth/signup → 매칭됨 ✓
+})
+
+app.get('/api/example/:id', async (c) => {
+  // 요청: GET /api/example/123 → 매칭됨 ✓
+})
+```
+
+### 잘못된 방식
+
+```typescript
+// ❌ 잘못된 방식
+app.post('/auth/signup', async (c) => {
+  // 요청: POST /api/auth/signup → 매칭 안 됨 ✗
+  // 실제 매칭 대상: POST /auth/signup (불가능)
+})
+
+app.get('/example/:id', async (c) => {
+  // 요청: GET /api/example/123 → 매칭 안 됨 ✗
+})
+```
+
+### 라우터 등록 예시
+
+```typescript
+// src/features/auth/backend/route.ts
+export const registerAuthRoutes = (app: Hono<AppEnv>) => {
+  // API 경로에 /api 접두사 포함
+  app.post('/api/auth/signup', async (c) => { /* ... */ })
+  app.post('/api/auth/login', async (c) => { /* ... */ })
+}
+
+// src/backend/hono/app.ts
+registerAuthRoutes(app)
+```
+
+### 디버깅 팁
+
+API 요청이 404 Not Found를 반환할 때:
+1. 요청 URL의 전체 경로 확인: 브라우저 DevTools → Network 탭 확인
+2. Hono 라우터 경로에 `/api` 접두사 있는지 확인
+3. HTTP 메서드 일치 확인 (GET vs POST)
+4. URL 파라미터 형식 확인 (`:id` vs `{id}`)
+
+---
+
+## 참조
+
+- [Feature Layer](./features.md) - Feature 백엔드 구조
+- [Error Handling](../policies/error-handling.md) - 에러 처리
+- [Supabase](../libs/supabase.md) - 클라이언트 사용법
+</file>
+
+<file path="layers/features.md">
+# Feature Layer
+
+## 목적
+도메인별 기능을 독립적으로 구현하는 폴더 구조 정의
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ 각 feature는 `src/features/[featureName]` 폴더로 분리
+- ✅ 백엔드 로직은 `backend/` 하위에만 위치
+- ✅ 프론트엔드가 schema 재사용 시 `lib/dto.ts`에서 재노출
+- ✅ Feature 훅의 HTTP 요청은 `@/lib/remote/api-client` 사용
+
+---
+
+## 디렉토리 구조
+
+```
+src/features/[featureName]/
+├── components/          # Feature 전용 UI
+├── hooks/               # React Query 훅
+├── constants/           # Feature 전용 상수
+├── lib/
+│   └── dto.ts           # schema 재노출
+└── backend/
+    ├── route.ts         # Hono 라우터
+    ├── service.ts       # Supabase, 비즈니스 로직
+    ├── schema.ts        # Zod 스키마
+    └── error.ts         # 에러 코드
+```
+
+---
+
+## 백엔드 파일 역할
+
+- **route.ts**: Hono 라우터 정의 (경로는 **반드시 `/api` 접두사 포함**)
+  ```typescript
+  // ✅ 올바른 방식
+  app.post('/api/auth/signup', async (c) => { /* ... */ })
+
+  // ❌ 잘못된 방식 (404 에러 발생)
+  app.post('/auth/signup', async (c) => { /* ... */ })
+  ```
+- **service.ts**: Supabase 접근, 비즈니스 로직
+- **schema.ts**: Zod 요청/응답 스키마
+- **error.ts**: Feature별 에러 코드 상수
+
+---
+
+## 프론트엔드 파일 역할
+
+- **hooks/**: React Query 훅 (useQuery, useMutation)
+- **lib/dto.ts**: backend/schema 재노출
+
+---
+
+## 명명 규칙
+
+- Feature 이름: kebab-case (`user-auth`, `chat-room`)
+- 파일 이름: kebab-case (`use-example-query.ts`)
+- 컴포넌트: PascalCase (`ExampleCard.tsx`)
+
+---
+
+## 참조
+
+- [Backend Layer](./backend.md) - 백엔드 아키텍처
+- [State Management](../policies/state-management.md) - React Query
+</file>
+
+<file path="layers/presentation.md">
+# Presentation Layer
+
+## 목적
+Next.js App Router 기반 프레젠테이션 레이어 정의
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ 모든 컴포넌트는 Client Component (`"use client"`)
+- ✅ `page.tsx` params는 Promise로 처리
+- ✅ 서버 상태는 React Query로만 관리
+- ✅ Layout에서 공통 Context Provider 설정
+
+---
+
+## 디렉토리 구조
+
+```
+src/app/
+├── layout.tsx              # 루트 레이아웃
+├── providers.tsx           # Context, React Query Provider
+├── page.tsx                # 홈 페이지
+├── (protected)/            # 인증 필요한 페이지 그룹
+│   ├── layout.tsx
+│   └── dashboard/
+│       └── page.tsx
+├── login/
+│   └── page.tsx
+└── api/[[...hono]]/
+    └── route.ts            # Hono 위임 엔드포인트
+```
+
+---
+
+## Page 컴포넌트 규칙
+
+```typescript
+'use client'
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>  // Promise로 처리
+}) {
+  const { id } = await params
+  // ...
+}
+```
+
+---
+
+## Layout 규칙
+
+- 루트 `layout.tsx`에서 providers 설정
+- Route Group `(protected)` 등으로 레이아웃 분리
+- 공통 Context는 `providers.tsx`에서 관리
+
+---
+
+## 참조
+
+- [State Management](../policies/state-management.md) - React Query 사용
+- [Features](./features.md) - Feature 컴포넌트 사용
+</file>
+
+<file path="layers/shared.md">
+# Shared Layer
+
+## 목적
+프로젝트 전반에서 사용하는 공통 유틸, 컴포넌트, 훅, 상수 정의
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ Feature에 특화되지 않은 것만 Shared에 위치
+- ✅ Shadcn-ui 컴포넌트는 `components/ui/`에만
+- ✅ 공통 훅은 `hooks/`에 위치
+- ✅ 공통 상수는 `constants/`에 위치
+
+---
+
+## 디렉토리 구조
+
+```
+src/
+├── lib/
+│   ├── utils.ts               # 공통 유틸 함수
+│   ├── remote/
+│   │   └── api-client.ts      # HTTP 클라이언트
+│   └── supabase/
+│       ├── client.ts          # 브라우저 클라이언트
+│       ├── server-client.ts   # 서버 클라이언트
+│       └── types.ts           # Supabase 타입
+├── components/ui/             # Shadcn-ui 컴포넌트
+│   ├── button.tsx
+│   ├── card.tsx
+│   └── ...
+├── hooks/
+│   └── use-toast.ts           # 공통 훅
+└── constants/
+    ├── env.ts                 # 환경 변수 상수
+    └── auth.ts                # 인증 관련 상수
+```
+
+---
+
+## 공통 유틸 규칙
+
+- `lib/utils.ts`: Tailwind cn 헬퍼 등 범용 유틸
+- `lib/remote/api-client.ts`: 모든 Feature 훅이 사용
+
+---
+
+## Shadcn-ui 규칙
+
+- 새 컴포넌트 추가 시 `npx shadcn@latest add [component]`
+- 커스터마이징 시 `components/ui/` 파일 직접 수정
+
+---
+
+## 참조
+
+- [Shadcn-ui](../libs/shadcn-ui.md) - 컴포넌트 설치
+- [TypeScript](../coding/typescript.md) - 유틸 함수 작성법
+</file>
+
+<file path="libraries.md">
+## 📦 핵심 라이브러리
+
+1. `@tanstack/react-query` - 서버 상태 관리
+2. `zustand` - 전역 클라이언트 상태
+3. `zod` - 스키마 검증
+4. `hono` - 백엔드 API
+5. `supabase` - 데이터베이스
+6. `shadcn-ui` - UI 컴포넌트
+7. `tailwindcss` - 스타일링
+8. `date-fns` - 날짜 처리
+9. `ts-pattern` - 패턴 매칭
+10. `react-hook-form` - 폼 관리
+11. `react-use` - React 훅 유틸리티
+12. `es-toolkit` - 유틸리티 함수
+13. `lucide-react` - 아이콘
+</file>
+
+<file path="libs/shadcn-ui.md">
+# Shadcn-ui Library
+
+## 목적
+Shadcn-ui 컴포넌트 설치 및 사용법
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ 새 컴포넌트 설치 시 사용자에게 명령어 제시
+- ✅ 설치된 컴포넌트는 `src/components/ui/`에 위치
+- ✅ 커스터마이징은 설치 후 직접 파일 수정
+
+---
+
+## 설치 명령어
+
+```bash
+# 단일 컴포넌트
+npx shadcn@latest add button
+
+# 여러 컴포넌트 동시 설치
+npx shadcn@latest add card textarea dialog
+```
+
+---
+
+## 사용 가능한 주요 컴포넌트
+
+- `button` - 버튼
+- `card` - 카드 레이아웃
+- `input` - 입력 필드
+- `textarea` - 텍스트 영역
+- `dialog` - 모달/다이얼로그
+- `select` - 선택 드롭다운
+- `form` - 폼 래퍼
+- `toast` - 토스트 알림
+- `avatar` - 아바타
+- `badge` - 뱃지
+- `checkbox` - 체크박스
+- `label` - 라벨
+- `separator` - 구분선
+- `sheet` - 사이드 시트
+- `dropdown-menu` - 드롭다운 메뉴
+- `accordion` - 아코디언
+
+---
+
+## 커스터마이징
+
+설치 후 `src/components/ui/[component].tsx` 파일을 직접 수정
+
+---
+
+## 참조
+
+- [Shared Layer](../layers/shared.md) - components/ui/ 디렉토리
+- [TypeScript](../coding/typescript.md) - 컴포넌트 타입 작성
+</file>
+
+<file path="libs/supabase.md">
+# Supabase Library
+
+## 목적
+Supabase 클라이언트 사용 및 Migration 관리
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ Migration은 `supabase/migrations/` SQL 파일로 관리
+- ✅ RLS(Row Level Security) 비활성화
+- ✅ 서버/브라우저 클라이언트 구분 사용
+- ✅ 로컬 Supabase 실행 금지 (원격만 사용)
+
+---
+
+## 클라이언트 구분
+
+### 1. 백엔드 (Service Role)
+```typescript
+// src/backend/supabase/client.ts
+// service-role 키 사용 (RLS 무시)
+c.get('supabase')
+```
+
+### 2. 프론트엔드 (Anon Key)
+```typescript
+// src/lib/supabase/client.ts
+// anon 키 사용 (브라우저)
+import { createBrowserClient } from '@supabase/ssr'
+```
+
+### 3. 서버 컴포넌트 (SSR)
+```typescript
+// src/lib/supabase/server-client.ts
+// 서버 환경 (Next.js App Router)
+import { createServerClient } from '@supabase/ssr'
+```
+
+---
+
+## Migration 규칙
+
+### 파일 명명
+- `0001_create_users_table.sql`
+- `0002_add_chat_messages.sql`
+
+### 필수 패턴
+```sql
+-- Idempotent: 중복 실행 가능
+CREATE TABLE IF NOT EXISTS users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- RLS 비활성화
+ALTER TABLE users DISABLE ROW LEVEL SECURITY;
+
+-- updated_at 트리거
+CREATE OR REPLACE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER update_users_updated_at
+  BEFORE UPDATE ON users
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at_column();
+```
+
+---
+
+## Migration 적용
+
+```bash
+# 로컬 적용 불가 - Supabase 대시보드에서 직접 실행
+# 또는 CLI 사용 (원격 프로젝트에 연결)
+```
+
+---
+
+## 참조
+
+- [Backend Layer](../layers/backend.md) - 백엔드 클라이언트 주입
+- [Features](../layers/features.md) - service.ts에서 Supabase 접근
+
+---
+
+## 마이그레이션 적용 절차 (2-Step Process)
+
+**핵심 원칙**: 데이터베이스 스키마 변경은 반드시 **파일 생성**과 **DB 적용**의 2단계를 거칩니다. 이 절차를 누락하면 애플리케이션과 DB 스키마가 불일치하여 런타임 에러가 발생합니다. (예: `function not found`)
+
+### 1단계: 마이그레이션 파일 생성
+- **작업**: 스키마 변경(테이블 생성, 함수 추가 등)이 필요할 때, `supabase/migrations/` 디렉토리에 `000X_description.sql` 형식의 새 SQL 파일을 작성합니다.
+- **목적**: 프로젝트의 모든 데이터베이스 변경 이력을 코드로 관리하고 추적합니다.
+
+### 2단계: 데이터베이스에 직접 적용
+- **작업**: 생성한 SQL 파일의 내용을 복사하여, **Supabase 대시보드의 `SQL Editor`에서 직접 실행**합니다.
+- **목적**: 실제 원격 데이터베이스의 스키마를 최신 상태로 업데이트합니다.
+- **주의**: 이 프로젝트는 원격 DB만 사용하므로, 로컬 파일 생성만으로는 DB에 아무런 변화도 일어나지 않습니다. 반드시 수동으로 DB에 적용해야 합니다.
+</file>
+
+<file path="policies/error-handling.md">
+# Error Handling Policy
+
+## 목적
+시스템 전반의 일관된 에러 처리 전략 정의
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ 모든 API 에러 응답은 `{code, message}` 구조
+- ✅ `code`는 대문자 + 언더스코어 (`AUTH_INVALID_CREDENTIALS`)
+- ✅ 중앙화된 에러 미들웨어 사용 (`errorBoundary`)
+- ✅ Feature별 에러 코드는 `backend/error.ts`에 정의
+
+---
+
+## 에러 응답 구조
+
+```json
+{
+  "code": "ERROR_CODE_HERE",
+  "message": "Human-readable error message"
+}
+```
+
+---
+
+## 백엔드 에러 처리
+
+### 커스텀 에러 클래스
+```typescript
+class ApiError extends Error {
+  constructor(public code: string, public statusCode: number) {
+    super(code)
+  }
+}
+```
+
+### 에러 던지기
+```typescript
+if (!user) {
+  throw new ApiError('USER_NOT_FOUND', 404)
+}
+```
+
+### 중앙 미들웨어
+- `errorBoundary`가 ApiError를 자동으로 `{code, message}` 응답으로 변환
+
+---
+
+## 프론트엔드 에러 처리
+
+### API Client Wrapper
+```typescript
+// @/lib/remote/api-client
+export const apiClient = {
+  async get(url: string) {
+    const res = await fetch(url)
+    if (!res.ok) {
+      const error = await res.json()  // {code, message}
+      throw error
+    }
+    return res.json()
+  }
+}
+```
+
+### UI 분기 처리
+```typescript
+try {
+  await login({ email, password })
+} catch (error) {
+  if (error.code === 'AUTH_INVALID_CREDENTIALS') {
+    toast('이메일 또는 비밀번호를 확인해주세요')
+  } else {
+    toast('알 수 없는 오류')
+  }
+}
+```
+
+---
+
+## Feature별 에러 코드
+
+```typescript
+// src/features/auth/backend/error.ts
+export const AUTH_ERRORS = {
+  INVALID_CREDENTIALS: 'AUTH_INVALID_CREDENTIALS',
+  TOKEN_EXPIRED: 'AUTH_TOKEN_EXPIRED',
+} as const
+```
+
+---
+
+## 보안 노트
+
+- "사용자 없음" vs "비밀번호 틀림"을 구분하지 않고 동일한 에러 코드 반환
+
+---
+
+## 참조
+
+- [Backend Layer](../layers/backend.md) - errorBoundary 미들웨어
+- [Features](../layers/features.md) - error.ts 파일 위치
+</file>
+
+<file path="policies/state-management.md">
+# State Management Policy
+
+## 목적
+계층별 상태 관리 전략 정의
+
+---
+
+## 필수 규칙 (Must)
+
+- ✅ 서버 상태는 React Query만 사용
+- ✅ 전역 클라이언트 상태는 Zustand
+- ✅ 로컬 상태는 useState
+- ✅ 복잡한 비즈니스 로직은 Context API
+
+---
+
+## 계층별 상태 관리
+
+| 상태 유형 | 도구 | 사용 위치 |
+|---------|-----|---------|
+| 서버 상태 | `@tanstack/react-query` | 모든 API 데이터 |
+| 전역 클라이언트 상태 | `zustand` | UI 설정, 테마 |
+| 로컬 컴포넌트 상태 | `useState` | 폼 입력, 토글 |
+| 비즈니스 로직 중앙화 | Context API | Feature별 복잡한 로직 |
+
+---
+
+## React Query 규칙
+
+### Query Key 형식
+```typescript
+['feature', 'action', ...params]
+
+// 예시
+['user', 'profile', userId]
+['chat', 'messages', roomId]
+```
+
+### 필수 옵션
+- `staleTime`: 데이터 신선도 시간
+- `gcTime`: 캐시 유지 시간
+
+### Mutation 패턴
+```typescript
+const mutation = useMutation({
+  mutationFn: createUser,
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ['users'] })
+  },
+})
+```
+
+---
+
+## Zustand 규칙
+
+### Store 위치
+- `src/features/[feature]/store.ts`
+
+### Immer 사용
+```typescript
+import { create } from 'zustand'
+import { immer } from 'zustand/middleware/immer'
+
+export const useStore = create(immer((set) => ({
+  count: 0,
+  increment: () => set((state) => { state.count += 1 }),
+})))
+```
+
+---
+
+## Context API 규칙
+
+- Feature별 복잡한 상태는 Context로 중앙화
+- `src/features/[feature]/context/`에 위치
+- Provider는 `app/providers.tsx` 또는 Feature Layout에서 설정
+
+---
+
+## 참조
+
+- [Features](../layers/features.md) - Feature 훅 구조
+- [Presentation](../layers/presentation.md) - Provider 설정
+</file>
+
+<file path="ruler.toml">
+default_agents = ["gemini-cli","claude","codex"]
+
+# Enable nested rule loading from nested .ruler directories
+# When enabled, ruler will search for and process .ruler directories throughout the project hierarchy
+# nested = false
+
+# --- Agent Specific Configurations ---
+# You can enable/disable agents and override their default output paths here.
+# Use lowercase agent identifiers: amp, copilot, claude, codex, cursor, windsurf, cline, aider, kilocode
+
+
+
+[agents.gemini-cli]
+enabled = true
+
+# --- MCP Servers ---
+# Define Model Context Protocol servers here. Two examples:
+# 1. A stdio server (local executable)
+# 2. A remote server (HTTP-based)
+
+# [mcp_servers.example_stdio]
+# command = "node"
+# args = ["scripts/your-mcp-server.js"]
+# env = { API_KEY = "replace_me" }
+
+# [mcp_servers.example_remote]
+# url = "https://api.example.com/mcp"
+# headers = { Authorization = "Bearer REPLACE_ME" }
+</file>
+
+<file path="rules.md">
+## 📌 필수 규칙 (Must)
+
+- ✅ 모든 컴포넌트는 Client Component (`"use client"`)
+- ✅ `page.tsx` params는 Promise로 처리
+- ✅ Feature 훅의 HTTP 요청은 `@/lib/remote/api-client` 사용
+- ✅ 에러 응답은 `{code, message}` 구조
+- ✅ 플레이스홀더 이미지는 `picsum.photos` 사용
+- ✅ **Hono 라우터 경로는 반드시 `/api` 접두사 포함** (자세한 내용은 [Backend Layer](./layers/backend.md#hono-라우터-경로-설정-가이드) 참조)
+  - 예: `app.post('/api/auth/signup')` ✓ | `app.post('/auth/signup')` ✗
+- ✅ **Supabase 조인 시 관계 명시**
+  - **AS-IS (모호함):** `supabase.from('messages').select('*, users(*)')`
+  - **TO-BE (명확함):** `supabase.from('messages').select('*, users!messages_user_id_fkey(*)')`
+</file>
+
+<file path="sub-agents.md">
+## 🤖 서브 에이전트 (Sub-Agents)
+
+### plan-ref-linker
+
+**목적**: `docs/pages/[feature]/plan.md` 문서 상단에 참조 문서 목록을 자동으로 추가
+
+**사용 시점**:
+- plan.md 파일을 새로 작성한 후
+- 사용자가 "참조 문서 추가해줘" 또는 "plan에 링크 넣어줘" 요청 시
+- plan.md를 열고 어떤 spec을 참조하는지 확인이 필요할 때
+
+**입력**: plan.md 파일 경로
+
+**출력**: plan.md 상단에 다음 섹션 추가
+```markdown
+## 📚 참조 문서
+
+**프로젝트 문서**
+- [PRD](../../prd.md)
+- [사용자 흐름](../../userflow.md)
+- [데이터베이스 설계](../../database.md)
+- [프로젝트 목표](../../goal.md)
+
+**관련 기능 명세**
+- [004: 메시지 전송](../../004/spec.md)
+- [005: 메시지 목록 조회 (Polling)](../../005/spec.md)
+```
+
+**처리 로직**:
+1. plan.md에서 API 엔드포인트, 테이블명 추출
+2. `docs/00[X]/spec.md` 파일들과 매칭
+3. 필수 문서 4개(prd, userflow, database, goal) + 관련 spec 링크 생성
+4. plan.md 상단에 "📚 참조 문서" 섹션 삽입 (이미 있으면 업데이트)
+</file>
+
+<file path="supabase.md">
+---
+description: Supabase Migration SQL Guideline
+globs: supabase/migrations/*.sql
+---
+
+# Supabase Migration SQL Guideline
+
+## Must
+
+- Each migration file must have a unique name with number prefix (e.g., `0001_create_users_table.sql`)
+- Each migration must be idempotent (can be run multiple times without error)
+- Use `CREATE TABLE IF NOT EXISTS` instead of just `CREATE TABLE`
+- Include proper error handling with `BEGIN` and `EXCEPTION` blocks
+- Add comments for complex operations
+- Always specify column types explicitly
+- Include proper constraints (NOT NULL, UNIQUE, etc.) where appropriate
+- Add updated_at column to all tables, and use trigger to update it
+- always check other migrations to avoid conflicts
+
+## Should
+
+- Keep migrations small
+- Use consistent naming conventions for tables and columns
+- Use snake_case for all identifiers
+- Document breaking changes
+- MUST NOT use RLS. disable it for all tables
+
+## Recommended Patterns
+
+- Set up proper indexes for frequently queried columns
+- Use foreign key constraints to maintain referential integrity
+- Leverage Postgres extensions when appropriate
+- Use enums for fields with a fixed set of values
+- Consider using views for complex queries
+
+## Schema Organization
+
+- Group related tables together
+- Use schemas to organize tables by domain
+- Consider using Postgres schemas for multi-tenant applications
+- Keep authentication tables in the auth schema
+
+## Performance Considerations
+
+- Avoid adding/removing columns from large tables in production
+- Use appropriate data types to minimize storage
+- Add indexes strategically (not excessively)
+
+## Security Best Practices
+
+- Never store plaintext passwords
+- Sanitize/validate all user inputs
+</file>
+
+</files>

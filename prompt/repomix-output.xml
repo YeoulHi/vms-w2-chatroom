@@ -1,0 +1,389 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+notepad.md
+pt-1.prd.md
+pt-2.userflow.md
+pt-3.db.md
+pt-4.usecase-spec.md
+pt-5.plan-page.md
+pt-5.plan.md
+pt-6 run.md
+pt-7.state.md
+pt-database-schema.md
+pt-implement.md
+pt-plan.md
+pt-state-design.md
+pt-usecase.md
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="notepad.md">
+## 필요한 서브 에이전트 
+
+- 컨벤셔널 커밋
+- spec 문서를 읽고 요구사항 정의
+
+
+
+## 일단 이해부터 
+
+사용자가 이해되 떄까지 되물어라,
+문서 작성, 코드 작업은 사용자가 명령한 다음 진행해야 한다.
+
+---
+
+## 에러처리
+
+다음의 에러를 해결하세요
+완전한 해결됨을 보장하기 위해 올바른 설계와 구현을 진행하세요
+
+### 페이지 : 
+- http://localhost:3000/chatrooms
+
+### 에러
+
+- 401
+
+### 작업 
+
+- `채팅방 목록` - `채팅방 추가하기` - `추가`
+
+
+
+
+
+
+{{에러 메시지 작성}}
+
+---
+
+## Rule 문서화 
+- 해당 작업을 진행함에 있어 어떤 방법을 적용해서 성공했는지 설명하고
+- 이 성공 방법을 지속하기 위한 rule 을 작성하세요
+- 그리고 commit 진행하세요
+
+## AGENT.md 문서 리팩토링 
+- .ruler/AGENT.md 문서를 중앙 라우팅하는 문서로 작업을 진행해야 합니다.
+- .ruler/AGENT.md 문서를 적절히 리팩토링 진행하세요
+</file>
+
+<file path="pt-1.prd.md">
+다음 요구사항에 대한 구체적인 PRD를 작성하라.
+다음 내용을 반드시 포함하라.
+
+- 제품 개요
+- stakeholders
+- 포함 페이지
+- 사용자 여정: 타겟 유저 segment, 페이지를 반드시 명시
+- IA: tree 형태 시각화
+
+`/docs/prd.md` 경로에 생성하라.
+
+---
+
+(여기에 요구사항을 입력)
+</file>
+
+<file path="pt-2.userflow.md">
+해당 요구사항을 구체적으로 기획할 것이다. 이에 대한 기능단위 유저플로우를 설계하라.
+각 유저플로우는 다음 단계로 구성된다.
+1. 입력: 사용자가 제공하는 모든 UI 입력 및 상호작용
+2. 처리: 시스템 내부 로직을 단계별로 기술
+3. 출력: 사용자로의 피드백 및 사이드이펙트
+반드시 다음 규칙을 준수하라.
+- 발생할 수 있는 엣지케이스를 대응하라.
+- 구체적인 문구 등은 포함하지 않는다.
+한번에 하나씩 유저플로우를 반환하고, 이해한 것이 맞는지 내게 되물어라.
+
+--- 
+
+
+## 마음에 안들경우
+
+지금까지 정리한 유저플로우를 종합하여 최종 완성본으로 응답하라.
+`/docs/userflow.md` 경로에 생성하라.
+</file>
+
+<file path="pt-3.db.md">
+확정된 유저플로우를 기반으로, 이를 구현하기위한 최소 스펙의 데이터베이스 스키마 구상하고,
+데이터베이스 관점의 데이터플로우 작성하라.
+- 반드시 유저플로우에 명시적으로 포함된 데이터만 포함한다.
+- 먼저 간략한 데이터플로우를 응답하고, 이후 구체적인 데이터베이스 스키마를 응답하라.
+- PostgreSQL을 사용한다.
+
+---
+
+## 마음에 안들경우
+
+
+데이터플로우를 다음과 같이 변경한 뒤, 수정된 데이터플로우와 스키마를 최종 완성본으로 다시 응답하라.
+
+---
+
+(여기에 수정 필요 사항을 입력한다)
+
+
+## 수정이 완료됐다면, 
+
+지금까지 정리한 데이터플로우, 스키마를 종합하여 최종 완성본으로 응답하라.
+`/docs/database.md` 경로에 생성하라.
+또, 이를 데이터베이스에 반영하기위한 migration sql을 `/supabase/migrations` 경로에 생성하라.
+</file>
+
+<file path="pt-4.usecase-spec.md">
+`/docs/userflow.md`의 {N}번 기능에 대한 상세 유스케이스를 작성하고, `/docs/00N/spec.md` 경로에 저장하세요.
+간결하게, 검토하기 쉽게 작성하세요. 다음 내용을 포함하세요.
+
+- Primary Actor
+- Precondition (사용자 관점에서만)
+- Trigger
+- Main Scenario
+- Edge Cases: 발생할 수 있는 오류 및 처리를 간략하게 언급
+- Business Rules
+
+PlantUML 문법을 사용한 Sequence Diagram도 작성하세요.
+User / FE / BE / Database로 나누면 됩니다.
+구분선 같은 마킹없이 PlantUML 표준 문법을 따르도록 작성하세요.
+</file>
+
+<file path="pt-5.plan-page.md">
+구현할 페이지: (페이지 이름)
+
+해당 페이지의 기능을 구현하기위한 최소한의 모듈화 설계 진행하세요.
+
+반드시 다음 순서를 따라야한다.
+
+1. `/docs` 경로 하위에 직접 포함된 모든 md 파일을 읽는다.
+2. `/docs/usecases` 경로 하위에 포함된, 해당 페이지와 관련된 모든 기능의 spec 문서를 읽는다.
+3. 문서들의 내용을 통해 자세한 요구사항을 파악한다.
+4. 코드베이스에서 관련 파일들을 탐색하여 이미 구현된 기능, convention, guideline 등을 파악한다.
+5. 구현해야할 모듈 및 작업위치를 설계한다. AGENTS.md의 코드베이스 구조를 반드시 지킨다. shared로 분리가능한 공통 모듈 및 제네릭을 고려한다.
+   완성된 설계를 다음과 같이 구성하여 `/docs/pages/[pageName]` 경로에 `plan.md`로 저장한다.
+
+- 개요: 모듈 이름, 위치, 간략한 설명을 포함한 목록
+- Diagram: mermaid 문법을 사용하여 모듈간 관계를 시각화
+- Implementation Plan: 각 모듈의 구체적인 구현 계획. presentation의 경우 qa sheet를, business logic의 경우 unit test를 포함.
+</file>
+
+<file path="pt-5.plan.md">
+@spec.md참조
+
+위 유스케이스 문서의 기능을 구현하기위한 최소한의 모듈화 설계 진행하세요.
+
+반드시 다음 순서를 따라야한다.
+1. 유스케이스 문서 내용을 통해 자세한 요구사항을 파악한다.
+2. 코드베이스에서 관련 파일들을 탐색하여 이미 구현된 기능, convention, guideline 등을 파악한다.
+3. 구현해야할 모듈 및 작업위치를 설계한다. AGENTS.md의 코드베이스 구조를 반드시 지킨다. shared로 분리가능한 공통 모듈 및 제네릭을 고려한다.
+완성된 설계를 다음과 같이 구성하여 유스케이스 문서와 같은 경로에 `plan.md`로 저장한다.
+- 개요: 모듈 이름, 위치, 간략한 설명을 포함한 목록
+- Diagram: mermaid 문법을 사용하여 모듈간 관계를 시각화
+- Implementation Plan: 각 모듈의 구체적인 구현 계획. presentation의 경우 qa sheet를, business logic의 경우 unit test를 포함.
+
+
+--- 
+
+## 마음에 안들경우
+
+너무 많은 모듈이 포함되어, 오버 엔지니어링 상태다. 단순화하여 다시 최종본을 응답하라.
+</file>
+
+<file path="pt-6 run.md">
+@prd.md참조
+@userflow.md참조
+@database.md참조
+
+@spec.md참조
+@plan.md참조
+
+---
+
+참조된 문서들을 기반으로 {기능 이름} 기능 구현하세요.
+- 모두 구현할때까지 멈추지말고 진행하세요.
+- type, lint, build에러가 없음을 보장하세요.
+- 절대 하드코딩된 값을 사용하지마세요.
+- 반드시 localhost:3000 포트에 접속하여 테스트를 진행하세요
+</file>
+
+<file path="pt-7.state.md">
+## 상태관리 
+
+다음 요구사항에 대한 상태를 정의하라.
+
+먼저 관리해야할 상태 데이터 목록을 나열하고,
+화면상에 보여지는 데이터지만 상태가 아닌 것도 나열하라.
+
+그리고 각 상태가 변경되는 조건과, 변경 시 화면이 어떻게 달라지는지 표로 정리하라.
+
+## Flux 구조 
+
+설계된 각 상태에 대해, Flux 패턴의 Action → Store → View 흐름으로 시각화하라.
+mermaid 문법을 사용하라.
+
+코드를 작성한다면 최신 업계표준을 준수하여 useReducer를 사용하라.
+
+## Context
+
+설계된 상태관리 설계를 Context + useReducer로 관리할 것이다. 자세한 설계 진행하라.
+
+Context가 데이터를 불러오고 관리하는 흐름을 시각화하고,
+하위 컴포넌트들에 노출할 변수 및 함수를 나열하라.
+
+구체적인 구현 대신 인터페이스 및 상태 설계에 집중하라.
+
+## 문서화 
+
+완성된 결과를 `/docs/state-management.md` 파일로 생성하세요.
+
+이후 1주차와 동일하게 구현 계획/실행하면 됩니다.
+</file>
+
+<file path="pt-database-schema.md">
+지금까지 정리한 데이터플로우, 스키마를 종합하여 최종 완성본으로 응답하라.
+
+1.  PostgreSQL 기반의 데이터베이스 스키마를 `/docs/database.md` 경로에 생성하라.
+2.  스키마를 실제 데이터베이스에 반영하기 위한 Supabase 마이그레이션 SQL 파일을 `/supabase/migrations/` 경로에 `000N_[description].sql` 형식으로 생성하라.
+
+- 반드시 유저플로우와 기능 명세에 명시적으로 포함된 데이터만 포함한다.
+- 모든 테이블에 `updated_at` 자동 갱신 트리거와 RLS 비활성화 설정을 포함해야 한다.
+</file>
+
+<file path="pt-implement.md">
+이제까지 생성된 모든 `spec.md`, `plan.md`, `database.md` 문서를 참조하여 `{기능 이름}` 기능 구현을 시작하세요.
+
+- 모든 요구사항이 충족될 때까지 멈추지 말고 구현을 진행하세요.
+- 최종 코드는 type, lint, build 에러가 없어야 합니다.
+- 테스트 케이스나 QA 시트가 있다면 반드시 검증하세요.
+- 하드코딩된 값 대신, 상수나 설정 파일을 사용하세요.
+</file>
+
+<file path="pt-plan.md">
+구현할 페이지: {페이지 이름}
+
+해당 페이지의 기능을 구현하기 위한 최소한의 모듈화 설계를 진행하세요.
+
+반드시 다음 순서를 따라야 한다.
+
+1.  `/docs` 경로 하위의 모든 관련 `spec.md` 문서를 읽는다.
+2.  문서들의 내용을 통해 자세한 요구사항을 파악한다.
+3.  코드베이스에서 관련 파일들을 탐색하여 이미 구현된 기능, convention, guideline 등을 파악한다.
+4.  구현해야 할 모듈 및 작업 위치를 설계한다. `AGENTS.md`의 코드베이스 구조를 반드시 지킨다.
+5.  완성된 설계를 다음과 같이 구성하여 `/docs/pages/[pageName]/plan.md`로 저장한다.
+
+    -   **개요**: 모듈 이름, 위치, 간략한 설명을 포함한 목록
+    -   **Diagram**: mermaid 문법을 사용하여 모듈 간 관계를 시각화
+    -   **Implementation Plan**: 각 모듈의 구체적인 구현 계획. (필요시 QA Sheet 또는 Unit Test 케이스 포함)
+</file>
+
+<file path="pt-state-design.md">
+설계된 `plan.md`를 기반으로, 해당 페이지의 상태 관리를 위한 상세 설계를 진행하라.
+
+Flux 아키텍처에 따라 Context API와 `useReducer` Hook을 사용하는 것을 전제로 한다.
+
+다음 내용을 포함하여 `/docs/state/context-[페이지명].md` 파일로 생성하라.
+
+1.  **상태(State) 인터페이스**: `type State = { ... }` 형태로 상태 객체의 타입을 정의하라.
+2.  **액션(Action) 타입**: `type Action = { type: 'ACTION_TYPE'; payload?: any; } | ...` 형태로 모든 액션의 타입을 정의하라.
+3.  **리듀서(Reducer) 함수**: 상태와 액션을 받아 새로운 상태를 반환하는 리듀서 함수의 기본 구조를 설명하라.
+4.  **컨텍스트(Context) Provider**:
+    -   하위 컴포넌트에 노출할 상태(state)와 디스패치(dispatch) 함수를 포함하는 컨텍스트의 인터페이스를 정의하라.
+    -   데이터를 불러오고 관리하는 흐름을 Mermaid 문법을 사용하여 시각화하라.
+</file>
+
+<file path="pt-usecase.md">
+`/docs/userflow.md`의 {N}번 기능에 대한 상세 유스케이스를 작성하고, `/docs/00N/spec.md` 경로에 저장하세요.
+간결하게, 검토하기 쉽게 작성하세요. 다음 내용을 포함하세요.
+
+- Primary Actor
+- Precondition (사용자 관점에서만)
+- Trigger
+- Main Scenario
+- Edge Cases: 발생할 수 있는 오류 및 처리를 간략하게 언급
+- Business Rules
+
+PlantUML 문법을 사용한 Sequence Diagram도 작성하세요.
+User / FE / BE / Database로 나누면 됩니다.
+구분선 같은 마킹없이 PlantUML 표준 문법을 따르도록 작성하세요.
+</file>
+
+<file path="README.md">
+# 프롬프트 기반 개발 워크플로우
+
+이 디렉토리의 프롬프트들은 W2-Concert 프로젝트의 기능 개발 워크플로우를 자동화하고 표준화하기 위해 사용됩니다.
+개발 프로세스는 다음 5단계의 프롬프트를 순차적으로 실행하여 진행됩니다.
+
+## 개발 프로세스
+
+### 1. 유스케이스 정의 (`pt-usecase.md`)
+- **입력**: `docs/userflow.md`의 특정 기능 번호
+- **출력**:
+    - 상세 유스케이스, 시나리오, 비즈니스 규칙이 포함된 `docs/00N/spec.md` 파일
+    - PlantUML 시퀀스 다이어그램
+
+### 2. 데이터베이스 스키마 설계 (`pt-database-schema.md`)
+- **입력**: 확정된 유저플로우 및 기능 명세
+- **출력**:
+    - 데이터베이스 스키마 정의가 포함된 `docs/database.md` 파일
+    - Supabase 마이그레이션을 위한 `supabase/migrations/000N_... .sql` 파일
+
+### 3. 애플리케이션 계획 수립 (`pt-plan.md`)
+- **입력**: 페이지 이름, 관련 `spec.md` 문서
+- **출력**:
+    - 모듈 구조, 다이어그램, 구체적인 구현 계획이 포함된 `docs/pages/[pageName]/plan.md` 파일
+
+### 4. 상태 관리 설계 (`pt-state-design.md`)
+- **입력**: `plan.md`에서 정의된 상태 관련 계획
+- **출력**:
+    - Flux 패턴, Context API, `useReducer`를 사용한 상세 상태 관리 설계 문서 (`docs/state/context-[...].md`)
+    - 상태, 액션, 컨텍스트 Provider의 인터페이스 정의
+
+### 5. 기능 구현 (`pt-implement.md`)
+- **입력**: 동적으로 참조된 모든 관련 문서 (`spec.md`, `plan.md` 등)
+- **출력**:
+    - 실제 기능 코드
+    - 타입, 린트, 빌드 에러가 없는 최종 결과물
+</file>
+
+</files>

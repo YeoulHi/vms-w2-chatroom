@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { AppEnv, getUserId } from '@/backend/hono/context';
-import { createMessage, getMessages, toggleMessageLike } from './service';
+import { createMessage, getMessages, toggleMessageLike, deleteMessage } from './service';
 import { CreateMessageSchema, GetMessagesResponseSchema } from './schema';
 import { requireAuth } from '@/backend/middleware/auth';
 
@@ -39,6 +39,13 @@ export const registerChatRoutes = (app: Hono<AppEnv>) => {
     return c.json({ data: result });
   });
 
+  // [DELETE] /api/messages/:id - Delete a message (only owner)
+  messagesRouter.delete('/:id', requireAuth(), async (c) => {
+    const messageId = c.req.param('id');
+    const userId = getUserId(c);
+    const result = await deleteMessage(c, messageId, userId);
+    return c.json({ data: result });
+  });
+
   app.route('/api/messages', messagesRouter);
 };
-
