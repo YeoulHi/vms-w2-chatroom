@@ -67,18 +67,17 @@ export const useSignupMutation = () => {
   return useMutation({
     mutationFn: signupApi,
     onSuccess: (data) => {
-      // 로컬 스토리지 또는 Context에 사용자 정보 저장
-      // (실제 구현은 CurrentUserContext에서 처리)
+      // 회원가입 성공 메시지
       toast({
-        description: `${data.nickname}님, 환영합니다!`,
-        duration: 2000,
+        description: '회원가입이 완료되었습니다. 로그인해주세요.',
+        duration: 3000,
       });
 
       // 캐시 무효화
       queryClient.invalidateQueries({ queryKey: ['currentUser'] });
 
-      // 채팅방 목록 페이지로 리디렉션
-      router.push('/chatrooms');
+      // 루트 페이지로 리디렉션 (쿼리 파라미터로 이메일 전달)
+      router.push(`/?tab=login&email=${encodeURIComponent(data.email)}`);
     },
     onError: (error: unknown) => {
       const errorResponse = error as ErrorResponse;
@@ -105,8 +104,7 @@ export const useLoginMutation = () => {
   return useMutation({
     mutationFn: loginApi,
     onSuccess: (data) => {
-      // 로컬 스토리지 또는 Context에 사용자 정보 저장
-      // (실제 구현은 CurrentUserContext에서 처리)
+      // 로그인 성공 메시지
       toast({
         description: `${data.nickname}님, 로그인되었습니다.`,
         duration: 2000,

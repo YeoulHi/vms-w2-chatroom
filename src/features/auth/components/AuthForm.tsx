@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -23,15 +24,24 @@ import {
 import { useLoginMutation, useSignupMutation } from '@/features/auth/hooks/useAuthMutation';
 
 export const AuthForm = () => {
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<'login' | 'signup'>('login');
+  const emailFromSignup = searchParams.get('email');
 
   const loginForm = useForm<LoginPayload>({
     resolver: zodResolver(LoginSchema),
     defaultValues: {
-      email: '',
+      email: emailFromSignup || '',
       password: '',
     },
   });
+
+  // 회원가입 후 로그인 탭으로 전환
+  useEffect(() => {
+    if (emailFromSignup) {
+      setActiveTab('login');
+    }
+  }, [emailFromSignup]);
 
   const signupForm = useForm<SignUpPayload>({
     resolver: zodResolver(SignUpSchema),
