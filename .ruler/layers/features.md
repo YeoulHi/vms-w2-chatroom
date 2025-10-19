@@ -34,7 +34,14 @@ src/features/[featureName]/
 
 ## 백엔드 파일 역할
 
-- **route.ts**: Hono 라우터 정의
+- **route.ts**: Hono 라우터 정의 (경로는 **반드시 `/api` 접두사 포함**)
+  ```typescript
+  // ✅ 올바른 방식
+  app.post('/api/auth/signup', async (c) => { /* ... */ })
+
+  // ❌ 잘못된 방식 (404 에러 발생)
+  app.post('/auth/signup', async (c) => { /* ... */ })
+  ```
 - **service.ts**: Supabase 접근, 비즈니스 로직
 - **schema.ts**: Zod 요청/응답 스키마
 - **error.ts**: Feature별 에러 코드 상수

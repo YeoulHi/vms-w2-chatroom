@@ -74,6 +74,8 @@
 - ✅ Feature 훅의 HTTP 요청은 `@/lib/remote/api-client` 사용
 - ✅ 에러 응답은 `{code, message}` 구조
 - ✅ 플레이스홀더 이미지는 `picsum.photos` 사용
+- ✅ **Hono 라우터 경로는 반드시 `/api` 접두사 포함** (자세한 내용은 [Backend Layer](./layers/backend.md#hono-라우터-경로-설정-가이드) 참조)
+  - 예: `app.post('/api/auth/signup')` ✓ | `app.post('/auth/signup')` ✗
 
 ---
 
