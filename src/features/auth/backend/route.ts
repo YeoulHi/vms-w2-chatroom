@@ -18,10 +18,18 @@ import {
 
 export const registerAuthRoutes = (app: Hono<AppEnv>) => {
   /**
+   * GET /api/auth/health
+   * 헬스 체크
+   */
+  app.get('/api/auth/health', (c) => {
+    return c.json({ status: 'ok' });
+  });
+
+  /**
    * POST /api/auth/signup
    * 신규 사용자 회원가입
    */
-  app.post('/auth/signup', async (c) => {
+  app.post('/api/auth/signup', async (c) => {
     const body = await c.req.json().catch(() => ({}));
     const parsedBody = SignUpSchema.safeParse(body);
 
@@ -60,7 +68,7 @@ export const registerAuthRoutes = (app: Hono<AppEnv>) => {
    * POST /api/auth/login
    * 기존 사용자 로그인
    */
-  app.post('/auth/login', async (c) => {
+  app.post('/api/auth/login', async (c) => {
     const body = await c.req.json().catch(() => ({}));
     const parsedBody = LoginSchema.safeParse(body);
 
