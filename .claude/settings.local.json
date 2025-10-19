@@ -28,7 +28,8 @@
       "Bash(git add src/backend/config/index.ts)",
       "Bash(git commit -m \"$(cat <<''EOF''\nfix(config): add build-time fallback for environment variables\n\n- Add NEXT_PHASE detection to support production builds without env vars\n- Return mock config during build phase to prevent validation errors\n- Simplify error message for missing environment variables\n- Remove unused ''messages'' variable\n\nIssue: Build was failing with \"환경 변수를 확인하세요\" error\nRoot cause: Backend config validation ran during static page generation\nSolution: Skip strict validation during build phase, use placeholder values\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
       "Bash(vercel whoami)",
-      "Bash(vercel --prod --yes)"
+      "Bash(vercel --prod --yes)",
+      "Bash(curl -s http://localhost:3000/)"
     ]
   },
   "enableAllProjectMcpServers": true,
