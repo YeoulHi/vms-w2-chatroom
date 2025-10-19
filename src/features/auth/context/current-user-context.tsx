@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -60,6 +61,35 @@ export const CurrentUserProvider = ({
       queryClient.setQueryData(["currentUser"], fallbackSnapshot);
     }
   }, [queryClient]);
+
+  // 컴포넌트 마운트 시 브라우저의 Supabase Auth 세션을 확인
+  useEffect(() => {
+    refresh();
+
+    // Supabase Auth 상태 변경 이벤트 리스너 등록
+    const supabase = getSupabaseBrowserClient();
+    const { data: authListener } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+          // 로그인 또는 토큰 갱신 시 상태 업데이트
+          refresh();
+        } else if (event === 'SIGNED_OUT') {
+          // 로그아웃 시 상태 초기화
+          const logoutSnapshot: CurrentUserSnapshot = {
+            status: 'unauthenticated',
+            user: null,
+          };
+          setSnapshot(logoutSnapshot);
+          queryClient.setQueryData(['currentUser'], logoutSnapshot);
+        }
+      }
+    );
+
+    // 클린업: 리스너 제거
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
+  }, [refresh, queryClient]);
 
   const value = useMemo<CurrentUserContextValue>(() => {
     return {

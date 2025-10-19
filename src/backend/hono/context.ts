@@ -14,6 +14,7 @@ export type AppVariables = {
   supabase: SupabaseClient;
   logger: AppLogger;
   config: AppConfig;
+  userId?: string;
 };
 
 export type AppEnv = {
@@ -26,7 +27,7 @@ export const contextKeys = {
   supabase: 'supabase',
   logger: 'logger',
   config: 'config',
-} as const satisfies Record<keyof AppVariables, keyof AppVariables>;
+} as const;
 
 export const getSupabase = (c: AppContext) =>
   c.get(contextKeys.supabase) as SupabaseClient;
@@ -36,3 +37,13 @@ export const getLogger = (c: AppContext) =>
 
 export const getConfig = (c: AppContext) =>
   c.get(contextKeys.config) as AppConfig;
+
+export const getUserId = (c: AppContext): string => {
+  const userId = c.get('userId') as string | undefined;
+
+  if (!userId) {
+    throw new Error('User ID not found in context. Did you apply requireAuth middleware?');
+  }
+
+  return userId;
+};
