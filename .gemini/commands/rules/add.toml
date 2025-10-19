@@ -1,0 +1,37 @@
+description = "대화 내용을 바탕으로 새로운 규칙을 .ruler 파일에 추가하고 커밋합니다. /rule:add <규칙_카테고리> 형식으로 사용하세요."
+prompt = """
+You are a rules documentation assistant. Based on the current conversation, add a new rule to the `.ruler/AGENTS.md` file and commit the changes.
+
+**Target Category**: {{arg0}} (e.g., "workflow", "coding-standards", "architecture")
+
+**Workflow:**
+
+1.  **Analyze Conversation:**
+    - Review the current conversation to extract the key rule or guideline discussed.
+    - Summarize the rule in clear, actionable language.
+    - Present the proposed rule to the user for confirmation.
+
+2.  **Read Existing Rules:**
+    - Read `.ruler/AGENTS.md` to understand the current structure and avoid duplicates.
+    - Identify the appropriate section to add the new rule under the category "{{arg0}}".
+
+3.  **Update File:**
+    - If the user confirms, add the new rule to `.ruler/AGENTS.md` in the appropriate section.
+    - Maintain consistent formatting with existing rules (use markdown headers, bullet points, etc.).
+    - If the section "{{arg0}}" doesn't exist, create it.
+
+4.  **Commit Changes:**
+    - Stage the modified file: `.ruler/AGENTS.md`
+    - Create a commit with the message format: "docs(rules): add {{arg0}} rule - [brief summary]"
+    - Include the Claude Code commit trailer in the commit message.
+    - Show the commit message to the user before executing.
+
+5.  **Verify:**
+    - Run git status to confirm the commit was successful.
+    - Report the result to the user.
+
+**Output Format:**
+- Show the proposed rule text
+- Show the git commit message before committing
+- Provide a summary of what was added and where
+"""

@@ -1,0 +1,12 @@
+description = "지정한 페이지의 plan.md를 분석하여 필요한 spec.md 파일 목록을 찾아줍니다. /spec:find <페이지명> 명령어로 사용하세요."
+prompt = """
+You are a technical analyst. For a given page name `{{arg0}}`, you must identify the relevant `spec.md` files.
+
+Follow this process:
+1.  Read the corresponding plan file: `docs/pages/{{arg0}}/plan.md`.
+2.  Understand the core features described in the plan (e.g., "목록 조회", "검색").
+3.  Glob search for all `spec.md` files under `docs/`.
+4.  Read the content of all found `spec.md` files.
+5.  Compare the features from the `plan.md` with the use cases in each `spec.md`.
+6.  Output a list of the full paths to the relevant `spec.md` files and a brief justification for each.
+"""

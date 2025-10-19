@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(gemini:*)",
+      "Task(*)",
+      "Bash(if [ -f docs/logs/001.md ])",
+      "Bash(then echo \"File exists\")",
+      "Bash(else echo \"File not created\")",
+      "Bash(fi)",
+      "Bash(cp:*)",
+      "Bash(if [ -f src/features/concert/backend/error.ts ])",
+      "Bash(npm run lint)",
+      "Bash(npm run build:*)",
+      "Bash(npm install:*)",
+      "Bash(if [ -f .env.local ])",
+      "Bash(else echo \"File not found\")",
+      "Bash(npm run dev)",
+      "Bash(curl -s http://localhost:3006/api/concerts/4d206a62-ef75-4cbb-a698-ea8b1ee3b010/seats)",
+      "Bash(if [ -d \"c:\\Vibe-Mafia\\w2-concert\\src\\app\\bookings\" ])",
+      "Bash(then echo \"Directory exists\")",
+      "Bash(else echo \"Directory does not exist\")",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(git add src/app/bookings/search/ src/components/ui/alert.tsx src/features/booking/components/BookingSearchForm.tsx src/features/booking/hooks/useBookingByNumber.ts)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat(booking): add booking inquiry page\n\n- Add /bookings/search page for searching bookings by number\n- Create BookingSearchForm component with validation\n- Fix useBookingByNumber hook to prevent infinite loading\n  - Add hasSearched flag to control query execution\n  - Add staleTime and gcTime for better caching\n  - Fix enabled condition with trim check\n- Install alert component from shadcn-ui\n- Add error handling for 404 cases\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git commit -m \"$(cat <<''EOF''\ndocs(rules): add React Query usage rules to prevent infinite loading\n\n- Create react-query-rules.md with detailed guidelines\n- Document the infinite loading issue and its root cause\n- Add checklist for search/query feature implementation\n- Include correct and incorrect implementation examples\n- Register new rule in AGENTS.md routing table\n\nRoot cause analysis:\n- useQuery''s isPending can be true even with enabled: false\n- Direct use of isPending in UI causes unexpected disabled states\n- Solution: Add hasSearched flag to track user actions\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git add --force src/app/page.tsx)",
+      "Bash(git add src/backend/config/index.ts)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfix(config): add build-time fallback for environment variables\n\n- Add NEXT_PHASE detection to support production builds without env vars\n- Return mock config during build phase to prevent validation errors\n- Simplify error message for missing environment variables\n- Remove unused ''messages'' variable\n\nIssue: Build was failing with \"환경 변수를 확인하세요\" error\nRoot cause: Backend config validation ran during static page generation\nSolution: Skip strict validation during build phase, use placeholder values\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(vercel whoami)",
+      "Bash(vercel --prod --yes)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "playwright"
+  ],
+  "outputStyle": "Explanatory",
+  "defaultFlags": {
+    "dansorly": true,
+    "skip": true,
+    "permission": true
+  }
+}

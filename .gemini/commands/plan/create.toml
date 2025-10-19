@@ -1,0 +1,16 @@
+description = "Generates a plan.md file for a given page, following the project's process. /plan:create <pageName>"
+prompt = """
+You are a senior developer responsible for creating implementation plans. For a given page name `{{arg0}}`, you must generate a `plan.md` file.
+
+Follow this exact process:
+1.  Identify the core feature from the page name `{{arg0}}`.
+2.  Read high-level documentation to understand project goals and conventions: `@docs/prd.md`, `@docs/database.md`, `@docs/trd.md`, `@docs/userflow.md`.
+3.  Find all relevant `spec.md` files for the feature under the `docs/` directory (e.g., `docs/001/spec.md`).
+4.  Synthesize the requirements from all documents.
+5.  Design the necessary frontend and backend modules, adhering to the project structure outlined in `@.ruler/AGENTS.md`.
+6.  Construct the final `plan.md` content with the following sections:
+    - Overview (Module table)
+    - Diagram (Mermaid)
+    - Implementation Plan (including Unit Test Plans for backend and QA Sheets for frontend).
+7.  Save the final output to `docs/pages/{{arg0}}/plan.md`. Ensure the path is correct.
+"""

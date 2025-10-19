@@ -1,0 +1,37 @@
+{
+  "name": "rules-manager",
+  "description": "An extension to manage project rules in the .ruler directory.",
+  "persona": "rules-manager-persona.md",
+  "tools": [
+    {
+      "function_declarations": [
+        {
+          "name": "add",
+          "description": "Adds a new rule to a rules file and commits it.",
+          "parameters": {
+            "type": "OBJECT",
+            "properties": {
+              "category": {
+                "type": "STRING",
+                "description": "The category of the rule (e.g., 'workflow', 'coding-standards'). Used to find the right section and for the commit message."
+              },
+              "summary": {
+                "type": "STRING",
+                "description": "A brief summary of the rule for the commit message."
+              },
+              "content": {
+                "type": "STRING",
+                "description": "The full markdown content of the rule to be added."
+              },
+              "target_file": {
+                "type": "STRING",
+                "description": "Optional: The absolute path to the rules file to modify. Defaults to '.ruler/AGENTS.md'."
+              }
+            },
+            "required": ["category", "summary", "content"]
+          }
+        }
+      ]
+    }
+  ]
+}
