@@ -28,7 +28,7 @@ export const MessageList = ({ roomId }: MessageListProps) => {
   return (
     <div className="flex-grow p-4 space-y-4 overflow-y-auto">
       {messages && messages.map((message) => (
-        <MessageItem key={message.id} message={message} />
+        <MessageItem key={message.id} message={message} roomId={roomId} />
       ))}
       <div ref={scrollRef} />
     </div>

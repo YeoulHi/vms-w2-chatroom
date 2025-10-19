@@ -1,38 +1,47 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser';
-import { TMessageWithUser } from '@/features/chat/lib/dto';
+import { useReply } from '@/features/chat/context/ReplyContext';
+import { useToggleMessageLike } from '@/features/chat/hooks/use-toggle-message-like';
+import type { TMessageWithUser } from '@/features/chat/lib/dto';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { CornerUpLeft, Heart } from 'lucide-react';
 
 type MessageItemProps = {
   message: TMessageWithUser;
+  roomId: string;
 };
 
-export const MessageItem = ({ message }: MessageItemProps) => {
+export const MessageItem = ({ message, roomId }: MessageItemProps) => {
   const { user: currentUser } = useCurrentUser();
+  const { setReplyingTo } = useReply();
+  const { mutate: toggleLike, isPending: isLikePending } = useToggleMessageLike(roomId);
   const isCurrentUserMessage = message.user_id === currentUser?.id;
 
   const getInitials = (name: string) => {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   };
 
+  const handleLikeClick = () => {
+    if (!isLikePending) {
+      toggleLike(message.id);
+    }
+  };
+
+  const handleReplyClick = () => {
+    setReplyingTo(message);
+  };
+
   return (
     <div className={cn('flex items-start gap-3', { 'justify-end': isCurrentUserMessage })}>
       {!isCurrentUserMessage && (
         <Avatar className="h-8 w-8">
-          <AvatarImage src={message.users.avatar_url ?? undefined} alt={message.users.nickname} />
-          <AvatarFallback>{getInitials(message.users.nickname)}</AvatarFallback>
+          <AvatarImage src={message.avatar_url ?? undefined} alt={message.nickname} />
+          <AvatarFallback>{getInitials(message.nickname)}</AvatarFallback>
         </Avatar>
       )}
-      <div className={cn('flex flex-col gap-1', { 'items-end': isCurrentUserMessage })}>
-        <div className="flex items-center gap-2">
-          {!isCurrentUserMessage && (
-            <span className="text-sm font-semibold">{message.users.nickname}</span>
-          )}
-          <time className="text-xs text-gray-500">
-            {format(new Date(message.created_at), 'p')}
-          </time>
-        </div>
+      <div className={cn('group flex items-end gap-1', { 'flex-row-reverse': isCurrentUserMessage })}>
         <div className={cn(
           'rounded-lg px-3 py-2 max-w-xs md:max-w-md',
           {
@@ -40,7 +49,42 @@ export const MessageItem = ({ message }: MessageItemProps) => {
             'bg-muted': !isCurrentUserMessage,
           }
         )}>
+          {message.parent_message && (
+            <div className="border-l-2 border-primary pl-2 mb-2 text-xs opacity-80">
+              <p className="font-semibold">@{message.parent_message.nickname}</p>
+              <p className="truncate">{message.parent_message.content}</p>
+            </div>
+          )}
           <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+        </div>
+        <div className={cn('flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity', { 'flex-row-reverse': isCurrentUserMessage })}>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-6 w-6 shrink-0"
+            onClick={handleReplyClick}
+          >
+            <CornerUpLeft className="h-4 w-4" />
+          </Button>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-6 w-6 shrink-0"
+            onClick={handleLikeClick}
+            disabled={isLikePending}
+          >
+            <Heart
+              className={cn('h-4 w-4', { 'fill-red-500 stroke-red-500': message.is_liked })}
+            />
+          </Button>
+          {message.like_count > 0 && (
+            <span className={cn(
+              'text-xs',
+              message.is_liked ? 'text-red-500' : 'text-gray-500'
+            )}>
+              {message.like_count}
+            </span>
+          )}
         </div>
       </div>
       {isCurrentUserMessage && (

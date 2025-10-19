@@ -1,6 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { AppContext } from '@/backend/hono/context';
+import { AppContext, getUserId } from '@/backend/hono/context';
 import { HTTPException } from 'hono/http-exception';
+import type { z } from 'zod';
+import type { CreateMessageSchema } from './schema';
 
 /**
  * 특정 채팅방의 메시지 목록을 조회합니다.
@@ -11,7 +13,7 @@ import { HTTPException } from 'hono/http-exception';
  */
 export async function getMessages(c: AppContext, roomId: string) {
   const supabase = c.get('supabase');
-  const currentUserId = c.get('user').id;
+  const currentUserId = getUserId(c);
 
   const { data, error } = await supabase.rpc('get_messages_with_likes', {
     p_room_id: roomId,
@@ -23,7 +25,34 @@ export async function getMessages(c: AppContext, roomId: string) {
     throw new HTTPException(500, { message: 'Internal server error' });
   }
 
-  return data;
+  // RPC 결과 데이터를 Zod 스키마에 맞게 가공합니다.
+  const processedData = data.map(m => {
+    const parentMessage = m.parent_message_id ? {
+      id: m.parent_message_id,
+      content: m.parent_message_content,
+      created_at: m.parent_message_created_at,
+      user_id: m.parent_message_user_id,
+      nickname: m.parent_message_nickname,
+      avatar_url: m.parent_message_avatar_url,
+      like_count: 0, // 부모 메시지의 좋아요 정보는 이 쿼리에서 가져오지 않으므로 기본값 설정
+      is_liked: false, // 부모 메시지의 좋아요 정보는 이 쿼리에서 가져오지 않으므로 기본값 설정
+      parent_message: null, // 무한 재귀 방지
+    } : null;
+
+    return {
+      id: m.id,
+      content: m.content,
+      created_at: m.created_at,
+      user_id: m.user_id,
+      nickname: m.nickname,
+      avatar_url: m.avatar_url,
+      like_count: Number(m.like_count),
+      is_liked: m.is_liked,
+      parent_message: parentMessage,
+    };
+  });
+
+  return processedData;
 }
 
 /**
@@ -85,14 +114,19 @@ export async function toggleMessageLike(c: AppContext, messageId: string, userId
  * @param c - Hono 컨텍스트
  * @param roomId - 채팅방 ID
  * @param userId - 사용자 ID
- * @param content - 메시지 내용
+ * @param payload - 메시지 내용 및 부모 메시지 ID
  * @returns 생성된 메시지
  */
-export async function createMessage(c: AppContext, roomId: string, userId: string, content: string) {
+export async function createMessage(
+  c: AppContext, 
+  roomId: string, 
+  userId: string, 
+  payload: z.infer<typeof CreateMessageSchema>
+) {
   const supabase = c.get('supabase');
   const { data, error } = await supabase
     .from('messages')
-    .insert([{ chatroom_id: roomId, user_id: userId, content }])
+    .insert([{ ...payload, chatroom_id: roomId, user_id: userId }])
     .select()
     .single();
 

@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { AppEnv, getUserId } from '@/backend/hono/context';
-import { createMessage, getMessages } from './service';
+import { createMessage, getMessages, toggleMessageLike } from './service';
 import { CreateMessageSchema, GetMessagesResponseSchema } from './schema';
 import { requireAuth } from '@/backend/middleware/auth';
 
@@ -19,10 +19,10 @@ export const registerChatRoutes = (app: Hono<AppEnv>) => {
   // [POST] /api/chat-rooms/:id/messages - 메시지 생성
   chat.post('/:id/messages', requireAuth(), zValidator('json', CreateMessageSchema), async (c) => {
     const roomId = c.req.param('id');
-    const { content } = c.req.valid('json');
+    const payload = c.req.valid('json');
     const userId = getUserId(c);
 
-    const newMessage = await createMessage(c, roomId, userId, content);
+    const newMessage = await createMessage(c, roomId, userId, payload);
     return c.json({ data: newMessage }, 201);
   });
 
