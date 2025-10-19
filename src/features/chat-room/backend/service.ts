@@ -131,6 +131,7 @@ export const createChatRoom = async (
     .single();
 
   if (insertError || !newChatRoom) {
+    console.error('Supabase insert error:', insertError); // Log the detailed error
     return failure(
       500,
       CHAT_ROOM_ERRORS.CREATE_FAILED,

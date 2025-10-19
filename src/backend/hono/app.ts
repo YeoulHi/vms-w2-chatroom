@@ -5,6 +5,7 @@ import { withSupabase } from '@/backend/middleware/supabase';
 import { registerAuthRoutes } from '@/features/auth/backend/route';
 import { registerExampleRoutes } from '@/features/example/backend/route';
 import { registerChatRoomRoutes } from '@/features/chat-room/backend/route';
+import { registerChatRoutes } from '@/features/chat/backend/route';
 import type { AppEnv } from '@/backend/hono/context';
 
 let singletonApp: Hono<AppEnv> | null = null;
@@ -31,6 +32,7 @@ export const createHonoApp = () => {
     registerAuthRoutes(app);
     registerExampleRoutes(app);
     registerChatRoomRoutes(app);
+    registerChatRoutes(app);
   } catch (err) {
     console.error('Router registration error:', err);
   }
