@@ -27,5 +27,18 @@ export const registerChatRoutes = (app: Hono<AppEnv>) => {
   });
 
   app.route('/api/chat-rooms', chat);
+
+  // New router for message-specific actions
+  const messagesRouter = new Hono<AppEnv>();
+
+  // [POST] /api/messages/:id/like - 메시지 좋아요 토글
+  messagesRouter.post('/:id/like', requireAuth(), async (c) => {
+    const messageId = c.req.param('id');
+    const userId = getUserId(c);
+    const result = await toggleMessageLike(c, messageId, userId);
+    return c.json({ data: result });
+  });
+
+  app.route('/api/messages', messagesRouter);
 };
 

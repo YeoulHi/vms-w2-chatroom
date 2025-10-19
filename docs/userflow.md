@@ -95,3 +95,65 @@
 
 - **출력 (Output)**
   - 클라이언트가 수신한 메시지 목록으로 화면의 메시지 영역을 다시 렌더링한다.
+
+---
+
+### 6. 메시지 좋아요
+
+- **입력 (Input)**
+  - 사용자가 채팅방 상세 페이지(`/chat-rooms/:id`)에서 특정 메시지의 '좋아요' 아이콘을 클릭한다.
+
+- **처리 (Processing)**
+  1. 클라이언트가 `features/chat/hooks/useToggleLike.ts` 훅을 호출한다.
+  2. 서버로 `POST /api/messages/:id/like` 요청을 전송하여 '좋아요' 상태를 토글한다.
+  3. 서버는 `message_likes` 테이블의 레코드를 추가 또는 삭제한다.
+
+- **출력 (Output)**
+  - `useToggleLike` 훅의 `onSuccess` 콜백에서 메시지 목록 쿼리(`['chat', 'messages', roomId]`)를 무효화한다.
+  - 잠시 후, '좋아요' 아이콘 상태와 카운트가 화면에 갱신된다.
+
+- **참조 (References)**
+  - **문서**: [`prd.md#4-채팅-페이지`](./prd.md#4-채팅-페이지), [`database.md#라-message_likes`](./database.md#라-message_likes)
+  - **코드**: `features/chat/hooks/useToggleLike.ts`, `features/chat/components/MessageItem.tsx`
+
+---
+
+### 7. 메시지 답장
+
+- **입력 (Input)**
+  - 사용자가 특정 메시지의 '답장' 아이콘을 클릭한다.
+  - 답장할 내용 입력 후 '전송' 버튼을 클릭한다.
+
+- **처리 (Processing)**
+  1. 클라이언트가 답장할 메시지 ID(`parent_message_id`)를 상태로 관리한다.
+  2. `useCreateMessage` 훅을 `content`와 `parent_message_id`를 포함하여 호출한다.
+  3. 서버는 `messages` 테이블에 `parent_message_id`를 포함하여 새 메시지를 저장한다.
+
+- **출력 (Output)**
+  - 메시지 입력 폼이 초기화된다.
+  - 잠시 후, 원본 메시지 내용을 포함한 답장 메시지가 화면에 표시된다.
+
+- **참조 (References)**
+  - **문서**: [`prd.md#4-채팅-페이지`](./prd.md#4-채팅-페이지), [`database.md#다-messages`](./database.md#다-messages)
+  - **코드**: `features/chat/hooks/useCreateMessage.ts`, `features/chat/components/MessageInput.tsx`, `features/chat/components/MessageItem.tsx`
+
+---
+
+### 8. 내 메시지 삭제
+
+- **입력 (Input)**
+  - 사용자가 **자신이 작성한** 메시지의 '삭제' 아이콘을 클릭한다.
+  - 확인 다이얼로그에서 '삭제'를 선택한다.
+
+- **처리 (Processing)**
+  1. 클라이언트가 `features/chat/hooks/useDeleteMessage.ts` 훅을 호출한다.
+  2. 서버로 `DELETE /api/messages/:id` 요청을 전송한다.
+  3. 서버는 요청자가 메시지 작성자인지 검증(인가) 후, `messages` 테이블에서 레코드를 삭제한다.
+
+- **출력 (Output)**
+  - `useDeleteMessage` 훅의 `onSuccess` 콜백에서 메시지 목록 쿼리를 무효화한다.
+  - 잠시 후, 해당 메시지가 화면에서 사라진다.
+
+- **참조 (References)**
+  - **문서**: [`prd.md#4-채팅-페이지`](./prd.md#4-채팅-페이지), [`error.md`](./error.md) (인가 실패 처리)
+  - **코드**: `features/chat/hooks/useDeleteMessage.ts`, `features/chat/components/MessageItem.tsx`

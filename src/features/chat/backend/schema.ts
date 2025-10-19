@@ -6,10 +6,10 @@ export const MessageWithUserSchema = z.object({
   content: z.string(),
   created_at: z.string(),
   user_id: z.string().uuid(),
-  users: z.object({
-    nickname: z.string(),
-    avatar_url: z.string().url().nullable(),
-  }),
+  nickname: z.string(),
+  avatar_url: z.string().url().nullable(),
+  like_count: z.number().int().min(0),
+  is_liked: z.boolean(),
 });
 
 export const MessageSchema = z.object({

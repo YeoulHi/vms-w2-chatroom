@@ -23,14 +23,15 @@
 ### 2. 데이터베이스 스키마
 
 #### 가. `users`
-사용자 계정 정보를 저장합니다.
+사용자 계정 정보를 저장합니다. `auth.users` 테이블과 동기화됩니다.
 
 | Column | Data Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | `uuid` | **Primary Key**, `default gen_random_uuid()` | 사용자의 고유 식별자 |
+| `id` | `uuid` | **Primary Key**, `default gen_random_uuid()` | 사용자의 고유 식별자 (auth.users.id와 동일) |
 | `email` | `text` | **Unique**, `Not Null` | 로그인 시 사용될 이메일 |
 | `nickname` | `text` | `Not Null` | 채팅에서 보여질 사용자 닉네임 |
-| `password` | `text` | `Not Null` | 해시하여 저장될 비밀번호 |
+| `avatar_url` | `text` | `Nullable` | 사용자 프로필 이미지 URL |
+| `password` | `text` | `Nullable` | 해시하여 저장될 비밀번호 (Supabase Auth 사용 시 null) |
 | `created_at` | `timestamptz` | `default now()` | 생성 일시 |
 | `updated_at` | `timestamptz` | `default now()` | 마지막 수정 일시 |
 
